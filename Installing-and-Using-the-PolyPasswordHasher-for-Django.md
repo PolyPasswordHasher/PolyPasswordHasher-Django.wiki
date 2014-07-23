@@ -138,7 +138,7 @@ $ ./manage.py runserver
 Once the server is running, we need to create the secret for the polypasswordhasher store. We create a secret and unlock the store for the first time by issuing the following command:
 
 ```bash
-$ ./manage.py initialize_pph_context.py
+$ ./manage.py initialize_pph_context
 ```
 
 Now we have a secret and the context is initialized. We can proceed to the last step. 
