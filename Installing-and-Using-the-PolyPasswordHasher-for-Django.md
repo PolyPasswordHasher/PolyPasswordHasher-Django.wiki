@@ -2,14 +2,15 @@ In order to use django_pph, there needs to be an installation, configuration and
 
 This page describes the basic setup and usage of the polypasswordhasher for django. The document is organized in two sections. The first section will describe how to configure a new or existing server to use with polypasshash while the second will describe some management commands and extensions that can be applied to better the performance of the hasher in a server.
 * [Installation](#installation)
-  1. [Installing django_pph New server](#new_server)
+  * [Getting the sources](#getting_sources)
+  * [Installing django_pph in a new server](#new_server)
     * [Configuring the settings file](#settings file)
     * [Running the server and assigning a secret](#set_secret)
     * [Adding threshold accounts](#set_threshold)
-  2. [Django_pph in an existing application (migration using south)](#south)
+  * [Django_pph in an existing application (migration using south)](#south)
 * [Using Django_pph](#usage)
-  1. [Configuring the logger for break-in alerts](#configure_logger")
-  2. [Management commands](#management_commands)
+  * [Configuring the logger for break-in alerts](#configure_logger")
+  * [Management commands](#management_commands)
     * [promote_user](#promote_user)
     * [demote_user](#demote_user)
     * [Initialize_pph_context](#intialize_pph_context)
@@ -18,6 +19,11 @@ This page describes the basic setup and usage of the polypasswordhasher for djan
 # Installation
 
 Django_pph can be installed in both, new servers and existing servers. Here, we describe how to setup the hasher for either case. 
+
+<a name="getting_sources" />
+## Getting the sources
+The sources can be downloaded [here](https://github.com/PolyPasswordHasher/PolyPasswordHasher-Django/archive/master.zip). After downloading, uncompress and copy the django_pph folder to the root of
+your application.
 
 <a name="new_server"/>
 ## Installing django_pph New server.
