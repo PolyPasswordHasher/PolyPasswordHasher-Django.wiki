@@ -97,10 +97,10 @@ LOGGING = {
 
 ##### Customization
 After setting django pph, you can also modify some hasher-specific settings to meet your server's configuration. The following list displays the possible parameters 
-* THRESHOLD: sets the minimum number of threshold accounts to unlock the store.
-* PARTIALBYTES: sets the amount of bytes to leak from the hash in order to provide partial verification.
-* SECRET_VERIFICATION_BYTES: this sets the number of bytes for the checksum to verify upon recombination. 
-* SECRET_LENGTH: The length of the secret, this should match the length of the hash.
+* THRESHOLD: sets the minimum number of threshold accounts to unlock the store. The default is 3.
+* PARTIALBYTES: sets the amount of bytes to leak from the hash in order to provide partial verification. The default value is 2.
+* SECRET_VERIFICATION_BYTES: this sets the number of bytes for the checksum to verify upon recombination. For this, the default value is 4.
+* SECRET_LENGTH: The length of the secret, this should match the length of the hash. The default value is 32.
 
 To set any of these values, you should overwrite them in your settings.py inside the PPH_SETTINGS variable. The following code listing shows an example of this:
 
