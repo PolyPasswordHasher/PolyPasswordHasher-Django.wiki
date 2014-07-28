@@ -115,13 +115,13 @@ The threshold is a value that directly maps to the number of administrative user
 
 For the PolyPasswordHasher, there exists two types of hashes: threshold and thresholdless. Threshold accounts are the ones that are able to unlock the store after a reboot. Because of this, it is important to only allow this capability to active and trusted users/administrators. 
 
-If, for example, there are 5 administrators inside your server, a good idea is to set the threshold to 3 or 4, to ensure that after a reboot it is possible to unlock the store right away. You can look at [broken_link](broken) for more explanation about how to pick this value. Do not choose a threshold value higher than the number of trusted administrators of users or else it will be impossible to unlock the store after that.
+If, for example, there are 5 administrators inside your server, a good idea is to set the threshold to 3 or 4, to ensure that after a reboot it is possible to unlock the store right away. You can look at [the FAQ](https://github.com/PolyPasswordHasher/PolyPasswordHasher-Django/wiki/Frequently-Asked-Questions#threshold_value) for more explanation about how to pick this value. Do not choose a threshold value higher than the number of trusted administrators of users or else it will be impossible to unlock the store after that.
 
 **Setting the number of partial bytes**
 
 Partial bytes provide partial verification. In essence, we leak a part of the hash to allow users to log-in in case the threshold accounts take a while to respond upon a server reboot. The higher this number is set, the more information about the original hash is leaked, so try not to leak more information. However, if you set this value too low, it would be possible that someone can login with wrong credentials. A safe value for this is four to six bytes. 
 
-You can learn more about partial bytes in this [broken_link](broken_link)
+You can learn more about partial bytes in [the FAQ](https://github.com/PolyPasswordHasher/PolyPasswordHasher-Django/wiki/Frequently-Asked-Questions#partial_bytes_value).
 
 <a name="configure_logger" />
 ###### Configuring the logger for break-in alerts
