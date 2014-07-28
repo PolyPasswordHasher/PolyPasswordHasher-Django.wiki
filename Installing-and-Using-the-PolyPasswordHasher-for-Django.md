@@ -1,6 +1,7 @@
-In order to use django_pph, there needs to be an installation, configuration and initialization of the hasher. Afterwards, some commands are available to manage the way the hasher handles different user accounts depending on the level of trust and their privilege. 
+This page describes the basic setup and usage of the polypasswordhasher for Django (or Django_pph). The document is organized in two sections. The first section will describe how to configure a new or existing server to use with the polypasswordhasher while the second will describe some management commands and extensions that can be applied to better the performance of the hasher in a server.
 
-This page describes the basic setup and usage of the polypasswordhasher for django. The document is organized in two sections. The first section will describe how to configure a new or existing server to use with polypasshash while the second will describe some management commands and extensions that can be applied to better the performance of the hasher in a server.
+In order to use Django_pph, there needs to be an installation, configuration and initialization of the hasher. Afterwards, some commands are available to manage the way the hasher handles different user accounts depending on the level of trust and their privilege. 
+
 * [Installation](#installation)
   * [Getting the sources](#getting_sources)
   * [Installing django_pph in a new server](#new_server)
