@@ -151,13 +151,14 @@ $ ./manage.py runserver
 
 Once the server is running, we need to create the secret for the polypasswordhasher store. We create a secret and unlock the store for the first time by issuing the following command:
 
+> **Warning, using this command with an already running application could overwrite the secret and yield an inconsistent store**
+
 ```bash
 $ ./manage.py initialize_pph_context
 ```
 
 Now we have a secret and the context is initialized. We can proceed to the last step. 
 
-> **Warning, using this command with an already running application could overwrite the secret and yield an inconsistent store**
 
 <a name="set_threshold" />
 ##### Adding threshold accounts.
@@ -203,13 +204,14 @@ This instructs south to search for the migration procedures for the authenticati
 
 Finally, in order to run the migration, we issue the following command
 
+> **WARNING, consider backing up your database before running the migration script**
+
 ```bash
 $ ./manage.py migrate auth
 ```
 
 This will run our south migration script and leave the database in a consistent state. Threshold accounts in here are selected as the administrative accounts. 
 
-> **WARNING, consider backing up your database before running the migration script**
 
 Congratulations! Now you have a complete setup of django_pph in your application.
 
