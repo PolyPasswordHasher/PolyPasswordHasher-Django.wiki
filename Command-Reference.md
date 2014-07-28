@@ -5,7 +5,7 @@ This page contains an in-depth description of the management commands provided b
 * [promote_user](#promote_user)
 * [demote_user](#demote_user)
 * [initialize_pph_context](#intialize_pph_context)
-* [update_user](#update_user)
+* [migrate_user](#migrate_user)
 
 <a name="promote_user" />
 ### promote_user
@@ -64,11 +64,11 @@ None
 If the application is properly configured, this command shouldn't fail.
 
 
-<a name="update_user" />
-### update_user
+<a name="migrate_user" />
+### migrate_user
 
 ```bash
-$ ./manage.py update_user [username]
+$ ./manage.py migrate_user [username]
 ```
 
 This command takes a user account that has been stored using a hash algorithm that's not Django_pph. In this case, we will attempt to turn the existing hash into a proper Django_pph thresholdless account. After this, we can also promote it to be a threshold account using promote_user.
