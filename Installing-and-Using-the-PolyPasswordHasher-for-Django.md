@@ -9,11 +9,7 @@ In order to use Django_pph, there needs to be an installation, configuration and
     * [Adding threshold accounts in a new server](#new_server)
     * [Adding threshold accounts in an existing application (migration using south)](#south)
 * [Using Django_pph](#usage)
-  * [Configuring the logger for break-in alerts](#configure_logger")
-  * [Management commands](#management_commands)
-    * [promote_user](#promote_user)
-    * [demote_user](#demote_user)
-    * [Initialize_pph_context](#intialize_pph_context)
+
 
 <a name="installation"/>
 # Installation
@@ -127,6 +123,44 @@ Partial bytes provide partial verification. In essence, we leak a part of the ha
 
 You can learn more about partial bytes in this [broken_link](broken_link)
 
+<a name="configure_logger" />
+###### Configuring the logger for break-in alerts
+
+The django_pph application uses the default django logger in order to notify the administrator of certain errors and break-in attempts. One feature of this is the ability to plug the logger messages of certain level (e.g. error) to an e-mail handler. By doing this, we are able to be notified when events such as a possible database-leak has ocurred. 
+
+In this section we will provide an example configuration of the django_pph logger that notifies administrators of break-in scenarios by sending an email. The following code snipped is to be modified in the original settings.py and inside the logger variable:
+
+```python
+    'handlers': {
+        'file': {
+            'level': 'DEBUG',
+            'class': 'logging.FileHandler',
+            'filename': '/path/to/log.log',
+            'formatter':'verbose',
+        },
+        'mail_admins': {
+             'level': 'ERROR',
+             'class': 'django.utils.log.AdminEmailHandler'
+    },
+    'loggers': {
+        'django.security.PPH': {
+            'handlers': ['mail_admins'],
+            'level': 'DEBUG',
+            'propagate': True,
+        },
+    },
+```
+
+Also, you might want to set the following variable:
+
+```python
+SERVER_EMAIL = '[application]@[domain].com'
+```
+So you know where it comes from.
+
+ Some versions of Django require that you unset the DEBUG variable in order to work.
+
+
 
 <a name="account_setup" />
 # Creating Threshold accounts
@@ -218,104 +252,6 @@ Congratulations! Now you have a complete setup of django_pph in your application
 <a name="usage" />
 # Using Django_pph.
 
-In this section you can find extensions to the bare-bones installation of django_pph as well as description of some administration commands that make it useful for maintaining your system. 
+After a complete setup, you are able to log in for both types of accounts seamlessly while being protected by PolyPasswordHasher.
 
-<a name="configure_logger" />
-## Configuring the logger for break-in alerts
-
-The django_pph application uses the default django logger in order to notify the administrator of certain errors and break-in attempts. One feature of this is the ability to plug the logger messages of certain level (e.g. error) to an e-mail handler. By doing this, we are able to be notified when events such as a possible database-leak has ocurred. 
-
-In this section we will provide an example configuration of the django_pph logger that notifies administrators of break-in scenarios by sending an email. The following code snipped is to be modified in the original settings.py and inside the logger variable:
-
-```python
-    'handlers': {
-        'file': {
-            'level': 'DEBUG',
-            'class': 'logging.FileHandler',
-            'filename': '/path/to/log.log',
-            'formatter':'verbose',
-        },
-        'mail_admins': {
-             'level': 'ERROR',
-             'class': 'django.utils.log.AdminEmailHandler'
-    },
-    'loggers': {
-        'django.security.PPH': {
-            'handlers': ['mail_admins'],
-            'level': 'DEBUG',
-            'propagate': True,
-        },
-    },
-```
-
-Also, you might want to set the following variable:
-
-```python
-SERVER_EMAIL = '[application]@[domain].com'
-```
-So you know where it comes from.
-
- Some versions of Django require that you unset the DEBUG variable in order to work.
-
-<a name="management_commands" />
-## Management commands
-
-Django_pph comes with three management commands. Two of them, promote_ and demote_user, provide the ability to manage which accounts count towards the threshold to unlock a store. The third one, initialize_pph_context, should be only called when the application is first launched. 
-
-The following sections contain a detailed description of the management commands.
-
-<a name="promote_user" />
-### promote_user
-
-```bash
-$ ./manage.py promote_user [username]
-```
-
-#### Arguments
-Promote user only takes the desired username to promote as its first argument; further arguments will be ignored by the command.
-
-The context doesn't need to be unlocked in order for the command to succeed.
-
-#### Errors
-This command will fail under the following scenarios:
-* The username does not exist.
-* There are repeated usernames (this means your database is malformed).
-* The username is already part of the threshold accounts.
-
-<a name="demote_user" />
-### demote_user
-
-```python
-./manage.py demote_user [username]
-```
-
-This command removes a user from the accounts that count towards the threshold in the secret-recombination phase. In case a user becomes inactive or shouldn't be trusted, we advise to run this command right away. 
-
-In contrast to promote_user, this command needs an unlocked store in order to demote a user.
-
-#### Arguments 
-Promote user only takes the desired username to promote as its first argument; further arguments will be ignored by the command.
-
-#### Errors
-Demote user will fail in the following scenarios
-* There are not enough threshold accounts to unlock the store after demoting the target user
-* There are more than one usernames (the database is inconsistent)
-* The username didn't belong to a threshold account
-* The store is not unlocked.
-
-<a name="intialize_pph_context" />
-### Initialize_pph_context
-
-```bash
-$ ./manage.py initialize_pph_context
-```
-
-This command is only meant to be ran during the first run of the django_pph application. When using migrations, this command is already run by the migration script and it is, therefore, unnecessary to run it afterwards.
-
-Be careful when running this command, since it might yield the authentication database useless. Remember always to have backups of your database.
-
-#### Arguments
-None
-
-#### Errors
-If the application is properly configured, this command shouldn't fail.
+Now that you have a Django_pph-enabled application up and running, you can now take a look at the [administration commands](https://github.com/PolyPasswordHasher/PolyPasswordHasher-Django/wiki/Command-Reference) to understand how to manage accounts and leverage extra functionalities provided.
