@@ -18,7 +18,9 @@ This page describes the basic setup and usage of the polypasswordhasher for djan
 <a name="installation"/>
 # Installation
 
-Django_pph can be installed in both, new servers and existing servers. Here, we describe how to setup the hasher for either case. 
+In order to use Django_pph, there are two steps.   First, one must [install the source files for the software] and [select PolyPasswordHasher in the Django settings file].   After this is complete, then [create accounts] or [migrate an existing password database] and you are done!
+
+The following steps will walk you through the process.
 
 <a name="getting_sources" />
 ## Getting the sources
