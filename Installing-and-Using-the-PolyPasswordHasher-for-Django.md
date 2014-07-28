@@ -255,3 +255,5 @@ Congratulations! Now you have a complete setup of django_pph in your application
 After a complete setup, you are able to log in for both types of accounts seamlessly while being protected by PolyPasswordHasher.
 
 Now that you have a Django_pph-enabled application up and running, you can now take a look at the [administration commands](https://github.com/PolyPasswordHasher/PolyPasswordHasher-Django/wiki/Command-Reference) to understand how to manage accounts and leverage extra functionalities provided.
+
+You might also want to take a look at the the [frequently asked questions](https://github.com/PolyPasswordHasher/PolyPasswordHasher-Django/wiki/Frequently-Asked-Questions) page.
