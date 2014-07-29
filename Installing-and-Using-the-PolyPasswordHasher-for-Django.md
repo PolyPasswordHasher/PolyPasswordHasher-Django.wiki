@@ -8,7 +8,7 @@ In order to use Django_pph, there needs to be an installation, configuration and
   * [Creating threshold accounts](#account_setup)
     * [Adding threshold accounts in a new server](#new_server)
     * [Adding threshold accounts in an existing application (migration using south)](#south)
-* [Using Django_pph](#usage)
+* [Conclusion](#usage)
 
 
 <a name="installation"/>
@@ -250,9 +250,9 @@ This will run our south migration script and leave the database in a consistent 
 Congratulations! Now you have a complete setup of django_pph in your application.
 
 <a name="usage" />
-# Using Django_pph.
+# Conclusion.
 
-After a complete setup, you are able to log in for both types of accounts seamlessly while being protected by PolyPasswordHasher.
+After setup, you are able to log in for both types of accounts seamlessly while being protected by PolyPasswordHasher.
 
 Now that you have a Django_pph-enabled application up and running, you can now take a look at the [administration commands](https://github.com/PolyPasswordHasher/PolyPasswordHasher-Django/wiki/Command-Reference) to understand how to manage accounts and leverage extra functionalities provided.
 
