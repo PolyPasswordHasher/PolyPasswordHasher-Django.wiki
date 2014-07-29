@@ -1,6 +1,15 @@
-This page describes the basic setup and usage of the [polypasswordhasher](http://polypasshash.poly.edu) for Django (or Django_pph). The document is organized in two sections. The first section will describe how to configure a new or existing server to use with the [polypasswordhasher](http://polypasshash.poly.edu), while the second will describe some management commands and extensions that can be applied to enhance the performance of the hasher in a server.
+This page describes the basic setup and usage of the
+[polypasswordhasher](http://polypasshash.poly.edu) for Django (or Django_pph).
+The document is organized in two sections. The first section will describe how
+to configure a new or existing server to use with the
+[polypasswordhasher](http://polypasshash.poly.edu), while the second will
+describe some management commands and extensions that can be applied to enhance
+the performance of the hasher in a server.
 
-In order to use Django_pph, there needs to be an installation, configuration and initialization of the hasher. Afterwards, some commands are available to manage the way the hasher handles different user accounts depending on the level of trust and their privilege. 
+In order to use Django_pph, there needs to be an installation, configuration
+and initialization of the hasher. Afterwards, some commands are available to
+manage the way the hasher handles different user accounts depending on the
+level of trust and their privilege. 
 
 * [Installation](#installation)
   * [Getting the sources](#getting_sources)
@@ -14,41 +23,58 @@ In order to use Django_pph, there needs to be an installation, configuration and
 <a name="installation"/>
 # Installation
 
-In order to use Django_pph, there are two steps.   First, one must [install the source files for the software](#getting_sources) and [select PolyPasswordHasher in the Django settings file](#settings_file).   After this is complete, then [create accounts](#set_threshold), if you have a new server, or [migrate an existing password database](#south) and you are done!
+In order to use Django_pph, there are two steps.   First, one must [install the
+source files for the software](#getting_sources) and [select PolyPasswordHasher
+in the Django settings file](#settings_file).   After this is complete, then
+[create accounts](#set_threshold), if you have a new server, or [migrate an
+existing password database](#south) and you are done!
 
 The following steps will walk you through the process.
 
 <a name="getting_sources" />
 ### Getting the sources
-The sources can be downloaded [here](https://github.com/PolyPasswordHasher/PolyPasswordHasher-Django/archive/master.zip). After downloading, uncompress and copy the django_pph folder to the root of
+
+The sources can be downloaded
+[here](https://github.com/PolyPasswordHasher/PolyPasswordHasher-Django/archive/master.zip).
+After downloading, uncompress and copy the django_pph folder to the root of
 your application.
 
 
 <a name="settings file" />
 ### Configuring the settings file.
 
-The settings file will contain the elements for every application that's installed. Django_pph specific settings are also set there. 
+The settings file will contain the elements for every application that's
+installed. Django_pph specific settings are also set there. 
 
-First, we will describe the basic setup to have a vanilla django_pph application running. Afterwards, we will focus on setting polypasswordhasher-specific settings to taylor the hasher to our needs. 
+First, we will describe the basic setup to have a vanilla django_pph
+application running. Afterwards, we will focus on setting
+polypasswordhasher-specific settings to taylor the hasher to our needs. 
 
 
 
 ##### Basic setup.
 
-In order to work, a Django PPH server must at least contain the following elements in the settings.py file:
+In order to work, a Django PPH server must at least contain the following
+elements in the settings.py file:
 
 ```python
+
+# add django_pph to the INSTALLED APPS
 INSTALLED_APPS = (
     'django.contrib.auth',
      ...
     'django_pph',
 )
 
+# set the django hasher as the default hasher, make it appear in the top
+# of the list
 PASSWORD_HASHERS = (
     'django_pph.hashers.PolyPasswordHasher',
     ...
 )
 
+
+# We will add a custom cache object ('pph') to store the shares locally.
 CACHES={
     'default': {
         'BACKEND': 'django.core.cache.backends.locmem.LocMemCache',
@@ -60,6 +86,8 @@ CACHES={
     }
 }
 
+# this is a default logger configuration with a file handler, you can copy
+# all of this over
 LOGGING = {
     'version': 1,
     'disable_existing_loggers': False,
@@ -75,6 +103,7 @@ LOGGING = {
         'file': {
             'level': 'DEBUG',
             'class': 'logging.FileHandler',
+            # set this path to a location specific to your project
             'filename': '/path/to/log.log',
             'formatter':'verbose',
         },
