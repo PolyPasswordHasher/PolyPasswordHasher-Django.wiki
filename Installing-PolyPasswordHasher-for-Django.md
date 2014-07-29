@@ -39,6 +39,16 @@ The sources can be downloaded
 After downloading, uncompress and copy the django_pph folder to the root of
 your application.
 
+```bash
+
+$ wget https://github.com/PolyPasswordHasher/PolyPasswordHasher-Django/archive/master.zip
+...
+$ unzip master.zip
+...
+$ cp -r PolyPasswordHasher-Django-master/django_pph/ my_django_project/
+```
+
+Now, we move on to the configuration step. 
 
 <a name="settings file" />
 ### Configuring the settings file.
