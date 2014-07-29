@@ -170,7 +170,7 @@ The last step to configure our application is to create a series of threshold ac
 If you are installing Django_pph in an already existing server, jump to the [next section](#south).
 
 <a name="new_server"/>
-### (For New Servers Only!) Installing Django_pph.
+### (For New Password Databases Only!) Installing Django_pph.
 
 To install and run Django_pph in a new server you must create a series of threshold accounts. To achieve this, you must run the server, create accounts and promote them to threshold status. The upcoming section will describe these steps in depth
 
@@ -206,12 +206,14 @@ $ ./manage.py promote_user [username]
 
 The first command creates an account and second command makes the account count towards the threshold. This should be repeated threshold-number of times. Notice that you could create non-superuser accounts with another command (e.g. the administrator console) and then promote them in the same way.
 
-Congratulations! Now we have a django_pph enabled application from scratch.
+Congratulations! Now we have a django_pph enabled application from scratch.   
+
+**Skip the next section and go to the conclusion!**
 
 
 
 <a name="south" />
-### Creating threshold accounts in an existing application
+### (Migrating An Existing Password Database)  Creating threshold accounts in an existing application
 
 In case we already have a server running our Django application, we must first migrate all of the information using south. In order to do this we must first install south:
 
