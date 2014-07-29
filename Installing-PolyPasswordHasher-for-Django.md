@@ -215,22 +215,24 @@ Congratulations! Now we have a django_pph enabled application from scratch.
 <a name="south" />
 ### (Migrating An Existing Password Database)  Creating threshold accounts in an existing application
 
-In case we already have a server running our Django application, we must first migrate all of the information using south. In order to do this we must first install south:
+In order to migrate an existing password database to be stored with PolyPasswordHasher, we leverage a tool called south. To use south, it must first be installed:
 
 ```bash
 $ pip install south
 ```
 
-After a successful installation of south, we must add the following line to the settings.py file:
+After installing south, you must add the following lines to the settings.py file:
 
 ```python
 INSTALLED_APPS = (
     'django.contrib.auth',
     ...
     'django_pph',
+# New line to add south
     'south',
 )
 
+# Add this block also
 SOUTH_MIGRATION_MODULES = {
     'auth' : 'django_pph.migrations'
 }
