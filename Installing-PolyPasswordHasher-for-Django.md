@@ -170,7 +170,7 @@ The last step to configure our application is to create a series of threshold ac
 If you are installing Django_pph in an already existing server, jump to the [next section](#south).
 
 <a name="new_server"/>
-### Installing Django_pph New server.
+### (For New Servers Only!) Installing Django_pph.
 
 To install and run Django_pph in a new server you must create a series of threshold accounts. To achieve this, you must run the server, create accounts and promote them to threshold status. The upcoming section will describe these steps in depth
 
