@@ -96,7 +96,7 @@ inside the logger variable:
     'loggers': {
         'django.security.PPH': {
 
-# we are setting the new handler as default for the PPH loger
+# we are setting the new handler as default for the PPH logger
             'handlers': ['mail_admins'],
             'level': 'DEBUG',
             'propagate': True,
