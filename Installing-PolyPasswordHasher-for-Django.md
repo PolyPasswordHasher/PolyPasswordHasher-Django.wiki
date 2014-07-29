@@ -1,8 +1,8 @@
 This page describes the basic setup and usage of the
-[polypasswordhasher](http://polypasshash.poly.edu) for Django (or Django_pph).
+[polypasswordhasher](http://polypasswordhasher.poly.edu) for Django (or Django_pph).
 The document is organized in two sections. The first section will describe how
 to configure a new or existing server to use with the
-[polypasswordhasher](http://polypasshash.poly.edu), while the second will
+[polypasswordhasher](http://polypasswordhasher.poly.edu), while the second will
 describe some management commands and extensions that can be applied to enhance
 the performance of the hasher in a server.
 
