@@ -115,20 +115,20 @@ The threshold is a value that directly maps to the number of administrative user
 
 For the PolyPasswordHasher, there exists two types of hashes: threshold and thresholdless. Threshold accounts are the ones that are able to unlock the store after a reboot. Because of this, it is important to only allow this capability to active and trusted users/administrators. 
 
-If, for example, there are 5 administrators inside your server, a good idea is to set the threshold to 3 or 4, to ensure that after a reboot it is possible to unlock the store right away. You can look at [the FAQ](https://github.com/PolyPasswordHasher/PolyPasswordHasher-Django/wiki/Frequently-Asked-Questions#threshold_value) for more explanation about how to pick this value. Do not choose a threshold value higher than the number of trusted administrators of users or else it will be impossible to unlock the store after that.
+If, for example, there are 5 administrators inside your server, a good idea is to set the threshold to 3 or 4, to ensure that after a reboot it is possible to unlock the store right away. You can look at [the FAQ](https://github.com/PolyPasswordHasher/PolyPasswordHasher-Django/wiki/Frequently-Asked-Questions#threshold_value) for more explanation about how to pick this value. Do not choose a threshold value higher than the number of trusted administrators of users or else it will be impossible to unlock the store.
 
 **Setting the number of partial bytes**
 
-Partial bytes provide partial verification. In essence, we leak a part of the hash to allow users to log-in in case the threshold accounts take a while to respond upon a server reboot. The higher this number is set, the more information about the original hash is leaked, so try not to leak more information. However, if you set this value too low, it would be possible that someone can login with wrong credentials. A safe value for this is four to six bytes. 
+Partial bytes provide partial verification. In essence, we leak a part of the hash to allow users to log-in when the store is locked. This is useful in case the threshold accounts take time to respond upon a server reboot. The higher this number is set, the more information about the original hash is leaked. However, if you set this value too low, it could be possible that someone can log-in with wrong credentials. A safe value for this is four to six bytes. 
 
 You can learn more about partial bytes in [the FAQ](https://github.com/PolyPasswordHasher/PolyPasswordHasher-Django/wiki/Frequently-Asked-Questions#partial_bytes_value).
 
 <a name="configure_logger" />
 ###### Configuring the logger for break-in alerts
 
-The django_pph application uses the default django logger in order to notify the administrator of certain errors and break-in attempts. One feature of this is the ability to plug the logger messages of certain level (e.g. error) to an e-mail handler. By doing this, we are able to be notified when events such as a possible database-leak has ocurred. 
+The django_pph application uses the default Django logger in order to notify the administrator of certain errors and break-in attempts. One feature of this logger is to send messages of certain level (e.g. error) as an e-mail notification. By doing this, we are able to know when events such as a database-leak has occurred. 
 
-In this section we will provide an example configuration of the django_pph logger that notifies administrators of break-in scenarios by sending an email. The following code snipped is to be modified in the original settings.py and inside the logger variable:
+In this section we will provide an example configuration of the Django_pph logger that notifies administrators of break-in scenarios by sending an email. The following code snipped is to be modified in the original settings.py and inside the logger variable:
 
 ```python
     'handlers': {
@@ -156,9 +156,9 @@ Also, you might want to set the following variable:
 ```python
 SERVER_EMAIL = '[application]@[domain].com'
 ```
-So you know where it comes from.
+This sets the form field of the email in the Django application, and it will allow you to know exactly which server detected a compromise.
 
- Some versions of Django require that you unset the DEBUG variable in order to work.
+Some versions of Django require that you unset the DEBUG variable in order to work.
 
 
 
@@ -170,9 +170,9 @@ The last step to configure our application is to create a series of threshold ac
 If you are installing Django_pph in an already existing server, jump to the [next section](#south).
 
 <a name="new_server"/>
-### Installing django_pph New server.
+### Installing Django_pph New server.
 
-To install and run django_pph in a new server you must create a series of threshold accounts. To achieve this, you must run the server, create accounts and promote them to threshold status. The upcoming section will describe these steps in depth
+To install and run Django_pph in a new server you must create a series of threshold accounts. To achieve this, you must run the server, create accounts and promote them to threshold status. The upcoming section will describe these steps in depth
 
 <a name="set_secret" />
 ##### Running the server and assigning a secret.
@@ -234,7 +234,7 @@ SOUTH_MIGRATION_MODULES = {
 }
 ```
 
-This instructs south to search for the migration procedures for the authentication backend in the django_pph folder and installs both: django_pph and south to our server's applications. Remember that you must also add the config settings displayed in the previous section in order to have django_pph working.
+This instructs south to search for the migration procedures for the authentication backend in the django_pph folder and installs both, django_pph and south, to our server's applications. Remember that you must also add the config settings displayed in the previous section in order to have django_pph working.
 
 Finally, in order to run the migration, we issue the following command
 
@@ -244,7 +244,7 @@ Finally, in order to run the migration, we issue the following command
 $ ./manage.py migrate auth
 ```
 
-This will run our south migration script and leave the database in a consistent state. Threshold accounts in here are selected as the administrative accounts. 
+This will run our south migration script in the user database and leave it in a consistent state. Threshold accounts in here are selected as the administrative accounts by default. 
 
 
 Congratulations! Now you have a complete setup of django_pph in your application.
@@ -254,6 +254,6 @@ Congratulations! Now you have a complete setup of django_pph in your application
 
 After setup, you are able to log in for both types of accounts seamlessly while being protected by PolyPasswordHasher.
 
-Now that you have a Django_pph-enabled application up and running, you can now take a look at the [administration commands](https://github.com/PolyPasswordHasher/PolyPasswordHasher-Django/wiki/Command-Reference) to understand how to manage accounts and leverage extra functionalities provided.
+Now that you have a Django_pph-enabled application up and running, you can now take a look at the [administration commands](https://github.com/PolyPasswordHasher/PolyPasswordHasher-Django/wiki/Command-Reference) to understand how to manage accounts and leverage extra capabilities provided.
 
 You might also want to take a look at the the [frequently asked questions](https://github.com/PolyPasswordHasher/PolyPasswordHasher-Django/wiki/Frequently-Asked-Questions) page.
