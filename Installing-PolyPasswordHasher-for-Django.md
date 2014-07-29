@@ -14,7 +14,7 @@ In order to use Django_pph, there needs to be an installation, configuration and
 <a name="installation"/>
 # Installation
 
-In order to use Django_pph, there are two steps.   First, one must [install the source files for the software](#getting_sources) and [select PolyPasswordHasher in the Django settings file](#settings_file).   After this is complete, then [create accounts](#set_threshold) or [migrate an existing password database](#south) and you are done!
+In order to use Django_pph, there are two steps.   First, one must [install the source files for the software](#getting_sources) and [select PolyPasswordHasher in the Django settings file](#settings_file).   After this is complete, then [create accounts](#set_threshold), if you have a new server, or [migrate an existing password database](#south) and you are done!
 
 The following steps will walk you through the process.
 
