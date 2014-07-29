@@ -21,7 +21,7 @@ If you set the value to zero, partial verification will be disabled. This means 
 <a name="threshold_value" />
 ### What is a safe value for the threshold?
 
-This depends entirely on your workflow. depending on how many administrators or trusted users you have, this number will be bigger or smaller. A safe assumption is that you want your threshold to be a little bit less than the number of expected threshold accounts. Let's say that you have 5 trusted users, then a value of 3 may be a good choice. Remember that the higher this value is, the harder it is for attackers to crack your database; the default value for this is 3.
+This depends entirely on your workflow. Depending on how many administrators or trusted users you have, this number will be bigger or smaller. A safe assumption is that you want your threshold to be a little bit less than the number of expected threshold accounts. Let's say that you have 5 trusted users, then a value of 3 may be a good choice. Remember that the higher this value is, the harder it is for attackers to crack your database; the default value for this is 3.
 
 <a name="threshold_number />
 ### How many threshold accounts can I create?
