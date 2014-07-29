@@ -46,23 +46,6 @@ Demote user will fail in the following scenarios
 * The username didn't belong to a threshold account
 * The store is not unlocked.
 
-<a name="intialize_pph_context" />
-### Initialize_pph_context
-
-```bash
-$ ./manage.py initialize_pph_context
-```
-
-This command is only meant to be ran during the first run of the django_pph application. When using migrations, this command is already run by the migration script and it is, therefore, unnecessary to run it afterwards.
-
-Be careful when running this command, since it might yield the authentication database useless. Remember always to have backups of your database.
-
-#### Arguments
-None
-
-#### Errors
-If the application is properly configured, this command shouldn't fail.
-
 
 <a name="migrate_user" />
 ### migrate_user
