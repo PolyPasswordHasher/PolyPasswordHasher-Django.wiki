@@ -44,9 +44,9 @@ $ cd testing_pph
 Now, uncompress the zip file there and delete it.
 
 ```bash
-$ unzip django_pph_test.zip
+$ unzip test_project.zip
 ...
-$ rm django_pph_test.zip
+$ rm test_project.zip
 ```
 
 Now you have all the sources ready for the application. Before we run anything,
@@ -174,7 +174,10 @@ a locked store.
 <a name="locked_accounts" />
 ### Creating users in a locked store.
 
-For convenience, I there is another command called "lock_store" ,so you
+First, let's stop the running server in the original terminal by pressing
+Ctrl+C.
+
+For convenience, there is another command called "lock_store" ,so you
 can try partial verification and alerts. Run the following command:
 
 ```bash
