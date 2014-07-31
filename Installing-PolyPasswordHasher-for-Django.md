@@ -77,10 +77,9 @@ INSTALLED_APPS = (
 )
 
 # set the django hasher as the default hasher, make it appear in the top
-# of the list
+# of the list (if the list already exists...)
 PASSWORD_HASHERS = (
     'django_pph.hashers.PolyPasswordHasher',
-    ...
 )
 
 
