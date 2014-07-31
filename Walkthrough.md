@@ -25,7 +25,8 @@ The sources for this tutorial can be downloaded
 In order to be able to run this walkthrough you will need the following:
 
 * South. You can install it with 'pip install south'
-* sqlite3. You can install it with your distributions package manager or [here](https://sqlite.org/download.html)
+* sqlite3. You can install it with your distributions package manager or [here](https://sqlite.org/download.html).
+This is only necessary if you want to inspect the database.
 * Django and pycrypto installed. You can install them through pip.
 
 <a name="getting_sources" />
