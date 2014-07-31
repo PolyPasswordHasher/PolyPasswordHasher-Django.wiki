@@ -15,7 +15,8 @@ on it.
 <a name="getting_allication" />
 # Getting the test application
 
-The sources for this tutorial can be downloaded [here](#broken_link). 
+The sources for this tutorial can be downloaded
+[here](#https://github.com/PolyPasswordHasher/PolyPasswordHasher-Django/wiki/test_project.zip). 
 
 <a name="getting_sources" />
 ### Uncompressing the zip file
