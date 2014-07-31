@@ -34,6 +34,15 @@ The following steps will walk you through the process.
 <a name="getting_sources" />
 ### Getting the sources
 
+The sources require PyCrypto in order to work, you can get PyCrypto by running
+the following command:
+
+```bash
+$ pip install pycrypto
+```
+
+After successfully installing pycrypto, you can install the sources.
+
 The sources can be downloaded
 [here](https://github.com/PolyPasswordHasher/PolyPasswordHasher-Django/archive/master.zip).
 After downloading, uncompress and copy the django_pph folder to the root of
@@ -47,6 +56,9 @@ $ unzip master.zip
 ...
 $ cp -r PolyPasswordHasher-Django-master/django_pph/ my_django_project/
 ```
+
+The django_pph folder should reside in the same location as your "manage.py" 
+script.
 
 Now, we move on to the configuration step. 
 
@@ -241,6 +253,7 @@ working.
 Finally, in order to run the migration, we issue the following command
 
 ```bash
+$ ./manage.py syncdb
 $ ./manage.py migrate auth
 ```
 
