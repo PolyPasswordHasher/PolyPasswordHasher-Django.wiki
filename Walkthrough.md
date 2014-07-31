@@ -26,7 +26,7 @@ zip file over.
 
 ```bash
 $ mkdir testing_pph
-$ mv django_pph_test.zip testing_pph
+$ mv test_project.zip testing_pph
 $ cd testing_pph
 ```
 
