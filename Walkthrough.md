@@ -184,12 +184,21 @@ can try partial verification and alerts. Run the following command:
     $ ./manage.py lock_store
 ```
 
+After running the lock_store command, you can restart the server with:
+
+```bash
+    $ ./manage.py runserver
+```
+
 Now, in the admin portal, create a new account and notice that his sharenumber 
-is negative (-0 if it's a locked thresholdless account). This means that
+is negative (-0 since it's a locked thresholdless account). This means that
 it will need to be updated once the store is unlocked. To see how this happens
 try to log in and out with different admin accounts until the context is 
-unlocked; around three log ins should suffice. All admin accounts are named
-differently than test5.
+unlocked; around three log ins should suffice. Try logging out in the admin
+portal and log in with these accounts:
+
+* django (password django)
+* python (password python)
 
 After you have successfully unlocked the store, you can verify that the 
 sharenumber for the account has been set to  a positive value and their
