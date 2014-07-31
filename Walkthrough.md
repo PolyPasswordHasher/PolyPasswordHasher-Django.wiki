@@ -2,6 +2,7 @@ Here, you will find how to run a Django application with Django_pph installed
 on it.
 
 * [Getting the test application](#getting_application)
+  * [Getting the dependencies](#getting_dependencies)
   * [Uncompressing the zip file](#getting_sources)
   * [Inspecting the sources](#inspecting_sources)
   * [Inspecting the database](#inspect_database)
@@ -12,11 +13,20 @@ on it.
   * [Promotion and demotion of users](#promotion)
   * [Creating users in locked stores](#locked_accounts)
 
-<a name="getting_allication" />
+
+<a name="getting_application" />
 # Getting the test application
 
 The sources for this tutorial can be downloaded
 [here](https://github.com/PolyPasswordHasher/PolyPasswordHasher-Django/wiki/test_project.zip). 
+
+<a name="getting_dependencies" />
+### Getting the dependencies
+In order to be able to run this walkthrough you will need the following:
+
+* South. You can install it with 'pip install south'
+* sqlite3. You can install it with your distributions package manager or [here](https://sqlite.org/download.html)
+* Django and pycrypto installed. You can install them through pip.
 
 <a name="getting_sources" />
 ### Uncompressing the zip file
