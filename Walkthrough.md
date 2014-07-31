@@ -59,7 +59,7 @@ manage.py
 From this tree, we can see that there are only two subfolders: django_pph and
 emptyproject. We can also see that there are two copies of the database 
 (db.sqlite3 and db.sqlite3.bak). Along with these, there is also the manage.py
-script. This is how an empty installation of Django with Django_pph looks like.
+script. This is how an empty installation of Django with django_pph looks like.
 
 <a name="inspecting_database" />
 ### Inspecting the database
@@ -80,7 +80,9 @@ Now, we will migrate the database to django_pph befor continuing.
 
 After inspecting its contents, you can run the migration with:
 
+```bash
     $ ./manage.py migrate auth
+```
 
 You can verify the migration was successful if you run the SQL query
 again; you will see that the new algorithm string "pph" and the
@@ -92,7 +94,9 @@ identify accounts that are threshold or thresholdless.
 
 Now you can run the server and see how it behaves. To to this, run:
 
+```bash
     $ ./manage.py runserver 
+```
 
 This, basically, tells the server to listen in localhost at port 8000 . If you
 want your server to listen in all interfaces, run the same command with
@@ -133,7 +137,9 @@ threshold one.
 
 To make the new account a threshold one, fire up another terminal and run:
 
+```bash
     $ ./manage.py promote_user [username]
+```
 
 You can use one of the testN accounts for this if you want (N is 1-5). Remember
 that their password is the same as their username.
@@ -144,7 +150,9 @@ hash has changed to something different. You can see this by clicking on
 
 You can do the same to test user demotion. In the second terminal, run:
 
+```bash
     $ ./manage.py demote_user [username]
+```
 
 And see that his values should be returning to those of a thresholdless
 account. 
@@ -158,8 +166,9 @@ a locked store.
 For convenience, I there is another command called "lock_store" ,so you
 can try partial verification and alerts. Run the following command:
 
+```bash
     $ ./manage.py lock_store
-
+```
 
 Now, in the admin portal, create a new account and notice that his sharenumber 
 is negative (-0 if it's a locked thresholdless account). This means that
@@ -168,6 +177,6 @@ try to log in and out with different admin accounts until the context is
 unlocked; around three log ins should suffice. All admin accounts are named
 differently than test5.
 
-After you have succesfully unlocked the store, you can verify that the 
+After you have successfully unlocked the store, you can verify that the 
 sharenumber for the account has been set to  a positive value and their
 hash has been updated.
