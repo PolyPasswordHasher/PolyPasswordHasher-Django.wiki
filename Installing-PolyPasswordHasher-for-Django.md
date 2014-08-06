@@ -57,8 +57,21 @@ $ unzip master.zip
 $ cp -r PolyPasswordHasher-Django-master/django_pph/ my_django_project/
 ```
 
-The django_pph folder should reside in the same location as your "manage.py" 
-script.
+The django_pph folder should reside in the same location as the target
+application's "manage.py" script. This should look like the following:
+
+```bash
+
+$ cd my_django_project
+$ ls -1
+django_pph
+my_django_project
+manage.py
+db.sqlite3
+```
+
+The db.sqlite3 may or may not appear, depending on your database backend.
+
 
 Now, we move on to the configuration step. 
 
