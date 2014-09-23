@@ -24,7 +24,6 @@ The sources for this tutorial can be downloaded
 ### Getting the dependencies
 In order to be able to run this walkthrough you will need the following:
 
-* South. You can install it with 'pip install south'
 * sqlite3. You can install it with your distributions package manager or [here](https://sqlite.org/download.html).
 This is only necessary if you want to inspect the database.
 * Django and pycrypto installed. You can install them through pip.
@@ -89,11 +88,16 @@ Now, we will migrate the database to django_pph befor continuing.
 <a name="migration" />
 # Migrating the database
 
-After inspecting its contents, you can run the migration with:
+After inspecting its contents, you can migrate the database with
 
 ```bash
-    $ ./manage.py migrate auth
+    $ ./manage.py setup_store python django test1
 ```
+
+The command we just called with setup a PPH store with the users django,
+python and test1 as threshold accounts. The rest of the accounts are defaulted
+as thresholdless and they can be updated (or promoted) if so desired at a 
+later time.
 
 You can verify the migration was successful if you run the SQL query
 again; you will see that the new algorithm string "pph" and the

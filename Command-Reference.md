@@ -6,6 +6,7 @@ This page contains an in-depth description of the management commands provided b
 * [demote_user](#demote_user)
 * [initialize_pph_context](#intialize_pph_context)
 * [migrate_user](#migrate_user)
+* [setup_tore](#setup_store)
 
 <a name="promote_user" />
 ### promote_user
@@ -64,3 +65,24 @@ Demote user will fail in the following scenarios
 * There are more than one usernames (the database is inconsistent)
 * The username's passsword is already a Django_pph compliant hash.
 * The username's password has been stored in a hash that's not supported by Django_pph for migration.
+
+<a name="setup_store" />
+### setup_store
+
+*** Warning, this command is intended to be called only once! ***
+
+```python
+./manage.py setup_store username1 username2 ... usernameN
+```
+
+#### Arguments
+A list of threshold users for the initial PolyPasswordHasher setup. 
+
+#### Errors
+Setup store will fail in the following scenarios:
+* If the list provided doesnt comprise enough accounts to meet the threshold
+* If it is not possible to update the database.
+* The original hashes are not supported by PolyPasswordHasher 
+
+
+

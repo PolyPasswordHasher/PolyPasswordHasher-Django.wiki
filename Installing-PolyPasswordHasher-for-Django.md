@@ -15,8 +15,8 @@ level of trust and their privilege.
   * [Getting the sources](#getting_sources)
   * [Configuring the settings file](#settings file)
   * [Creating threshold accounts](#account_setup)
-    * [Adding threshold accounts in a new server](#new_server)
-    * [Adding threshold accounts in an existing application (migration using south)](#south)
+    * [Creating user accounts](#new_server)
+    * [Setting up the store](#setup_store)
 * [Conclusion](#usage)
 
 
@@ -26,8 +26,8 @@ level of trust and their privilege.
 In order to use Django_pph, there are two steps.   First, one must [install the
 source files for the software](#getting_sources) and [select PolyPasswordHasher
 in the Django settings file](#settings_file).   After this is complete, then
-[create accounts](#set_threshold), if you have a new server, or [migrate an
-existing password database](#south) and you are done!
+[create accounts](#new_server), if you have a new server, or [migrate an
+existing password database](#setup_store) and you are done!
 
 The following steps will walk you through the process.
 
@@ -113,11 +113,18 @@ CACHES={
     'default': {
         'BACKEND': 'django.core.cache.backends.locmem.LocMemCache',
     },
+    # this will store non-persistent information (you can use the memcache if
+    # desired
     'pph': {
         'BACKEND': 'django.core.cache.backends.filebased.FileBasedCache',
         'LOCATION': 'pph_cache',
         'TIMEOUT': None,
-    }
+    },
+    # for persistent storage, only non sensitive information will be stored here
+    'share_cache': {
+            'BACKEND': 'django.core.cache.backends.db.DatabaseCache',
+            'LOCATION': 'share_table',
+    },
 }
 
 # this is a default logger configuration with a file handler, you can copy
@@ -167,112 +174,49 @@ servers, we can use an automated script to update the existing hashes to work
 with Django_pph.
 
 If you are installing Django_pph in an already existing server, jump to the
-[next section](#south).
+[next section](#setup_store)
 
 <a name="new_server"/>
-### (For New Password Databases Only!) Installing Django_pph.
+### (For New Password Databases Only!) Creating user accounts
 
-To install and run Django_pph in a new server you must create a series of
-threshold accounts. To achieve this, you must run the server, create accounts
-and promote them to threshold status. The upcoming section will describe these
-steps in depth
+*** If you already have a database with users, you can skip this section ***
 
-<a name="set_secret" />
-##### Running the server and assigning a secret.
+If you have a new password database, you need to create some users in order to
+be able to setup the store for the first time. Depending on the threshold value
+(the default is 3), you will need to create that number of accounts. Accounts
+can be created by issuing the following commands:
 
-After the settings file is properly configured, we are able to use the server
-right away. In order to start the server we run the following administrator
-command:
+```bash
+$ ./manage.py createsuperuser [username]
+```
+
+In case you don't want some users to become superusers, you can create the 
+accounts using the admin portal by running the server:
 
 ```bash
 $ ./manage.py runserver
 ```
 
-Once the server is running, we need to create the secret for the
-polypasswordhasher store. We create a secret and unlock the store for the first
-time by issuing the following command:
+And navigating to localhost:8000/admin. You need at least one superuser to
+be able to log-in here. 
 
-> **Warning, using this command with an already running application could
-> overwrite the secret and yield an inconsistent store**
+Now, we proceed into the store setup sections.
 
-```bash
-$ ./manage.py initialize_pph_context
-```
+<a name="setup_store" />
+### Setting up the PolyPasswordHasher store
 
-Now we have a secret and the context is initialized. We can proceed to the last
-step. 
+To set the store, we simply need to issue the following command:
 
-
-<a name="set_threshold" />
-##### Adding threshold accounts.
-
-Lastly, we want to create a number of threshold accounts higher than the
-threshold we configured in step one. We must issue the following commands for
-each user:
+*** WARNING: please consider backing up your database before continuing ***
 
 ```bash
-$ ./manage.py createsuperuser [username]
-$ ./manage.py promote_user [username]
+$./manage.py setup_store username1 username2 ... usernameN
 ```
 
-The first command creates an account and second command makes the account count
-towards the threshold. This should be repeated threshold-number of times.
-Notice that you could create non-superuser accounts with another command (e.g.
-the administrator console) and then promote them in the same way.
-
-Congratulations! Now we have a django_pph enabled application from scratch.   
-
-**Skip the next section and go to the conclusion!**
-
-
-
-<a name="south" />
-### (Migrating An Existing Password Database)  Creating threshold accounts in an existing application
-
-> **WARNING, consider backing up your database before running the migration script**
-
-In order to migrate an existing password database to be stored with
-PolyPasswordHasher, we leverage a tool called south. To use south, it must
-first be installed:
-
-```bash
-$ pip install south
-```
-
-After installing south, you must add the following lines to the settings.py file:
-
-```python
-INSTALLED_APPS = (
-    'django.contrib.auth',
-    ...
-    'django_pph',
-# New line to add south
-    'south',
-)
-
-# Add this block also
-SOUTH_MIGRATION_MODULES = {
-    'auth' : 'django_pph.migrations'
-}
-```
-
-This instructs south to search for the migration procedures for the
-authentication backend in the django_pph folder and installs both, django_pph
-and south, to our server's applications. Remember that you must also add the
-config settings displayed in the previous section in order to have django_pph
-working.
-
-Finally, in order to run the migration, we issue the following command
-
-```bash
-$ ./manage.py syncdb
-$ ./manage.py migrate auth
-```
-
-This will run our south migration script in the user database and leave it in a consistent state. Threshold accounts in here are selected as the administrative accounts by default. 
-
-
-Congratulations! Now you have a complete setup of django_pph in your application.
+Here, you will issue a setup command that will initialize the secret and will
+setup the threshold accounts. The usernames provided will be those of the 
+threshold accounts (usually active people you trust), the rest will be
+defaulted to non-threshold accounts.
 
 <a name="usage" />
 # Conclusion.
