@@ -210,6 +210,7 @@ To set the store, we simply need to issue the following command:
 *** WARNING: please consider backing up your database before continuing ***
 
 ```bash
+$./manage.py createcachetable share_table
 $./manage.py setup_store username1 username2 ... usernameN
 ```
 
