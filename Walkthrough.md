@@ -91,6 +91,7 @@ Now, we will migrate the database to django_pph befor continuing.
 After inspecting its contents, you can migrate the database with
 
 ```bash
+    $ ./manage.py createcachetable share_table
     $ ./manage.py setup_store python django test1
 ```
 
