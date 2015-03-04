@@ -13,7 +13,7 @@ level of trust and their privilege.
 
 * [Installation](#installation)
   * [Getting the sources](#getting_sources)
-  * [Configuring the settings file](#settings file)
+  * [Configuring the settings file](#settings_file)
   * [Creating threshold accounts](#account_setup)
     * [Creating user accounts](#new_server)
     * [Setting up the store](#setup_store)
@@ -75,7 +75,7 @@ The db.sqlite3 may or may not appear, depending on your database backend.
 
 Now, we move on to the configuration step. 
 
-<a name="settings file" />
+<a name="settings_file" />
 ### Configuring the settings file.
 
 The settings file will contain the elements for every application that's
@@ -123,7 +123,7 @@ CACHES={
     # for persistent storage, only non sensitive information will be stored here
     'share_cache': {
             'BACKEND': 'django.core.cache.backends.db.DatabaseCache',
-            'LOCATION': 'share_table',
+            'LOCATION': 'share_cache',
     },
 }
 
@@ -210,7 +210,7 @@ To set the store, we simply need to issue the following command:
 *** WARNING: please consider backing up your database before continuing ***
 
 ```bash
-$./manage.py createcachetable share_table
+$./manage.py createcachetable share_cache
 $./manage.py setup_store username1 username2 ... usernameN
 ```
 
